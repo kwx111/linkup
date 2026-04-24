@@ -38,8 +38,8 @@ function event(game){
     if (hardModeBtn) {
         on(hardModeBtn, 'click', function (e) {
             config.setDifficulty('hard');
-            config.setRow(5);
-            config.setCol(5);
+            config.setRow(8);
+            config.setCol(8);
             updateSizeDisplay();
             hideModal();
             showGamePage();
