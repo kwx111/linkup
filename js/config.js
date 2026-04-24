@@ -84,19 +84,19 @@ var config = (function () {
   ]
 
   return {
-    row: row,
-    col: col,
-    objectCount: objectCount,
-    repeatCount: repeatCount,
+    get row() { return row },
+    get col() { return col },
+    get objectCount() { return objectCount },
+    get repeatCount() { return repeatCount },
     imgByName: imgByName,
     itemDirectionHTML: itemDirectionHTML,
-    time: time,
+    get time() { return time },
     sentence: sentence,
     minRow: minRow,
     maxRow: maxRow,
     minCol: minCol,
     maxCol: maxCol,
-    difficulty: difficulty,
+    get difficulty() { return difficulty },
     easyThreshold: easyThreshold,
     setRow: function (r) {
       if (r >= minRow && r <= maxRow) {
