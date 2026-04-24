@@ -2,6 +2,7 @@ var game = null;
 
 on(window,'load',function(){
     event(null);
+    updateSizeDisplay();
 });
 
 function startGame() {
@@ -76,6 +77,9 @@ function adjustRow(delta) {
     if (newRow >= config.minRow && newRow <= config.maxRow) {
         config.setRow(newRow);
         updateSizeDisplay();
+        if (game) {
+            restartGame();
+        }
     }
 }
 
@@ -97,5 +101,8 @@ function adjustCol(delta) {
     if (newCol >= config.minCol && newCol <= config.maxCol) {
         config.setCol(newCol);
         updateSizeDisplay();
+        if (game) {
+            restartGame();
+        }
     }
 }

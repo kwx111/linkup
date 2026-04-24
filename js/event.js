@@ -47,6 +47,34 @@ function event(game){
         });
     }
 
+    var rowUpBtn = $('#rowUp')[0];
+    if (rowUpBtn) {
+        on(rowUpBtn, 'click', function (e) {
+            adjustRow(1);
+        });
+    }
+
+    var rowDownBtn = $('#rowDown')[0];
+    if (rowDownBtn) {
+        on(rowDownBtn, 'click', function (e) {
+            adjustRow(-1);
+        });
+    }
+
+    var colUpBtn = $('#colUp')[0];
+    if (colUpBtn) {
+        on(colUpBtn, 'click', function (e) {
+            adjustCol(1);
+        });
+    }
+
+    var colDownBtn = $('#colDown')[0];
+    if (colDownBtn) {
+        on(colDownBtn, 'click', function (e) {
+            adjustCol(-1);
+        });
+    }
+
     if (!game) return;
 
     var gridContainer = $('.grid-container')[0];
@@ -81,33 +109,5 @@ function event(game){
     on(restartBtn, 'click', function (e) {
         game.restart();
     });
-
-    var rowUpBtn = $('#rowUp')[0];
-    if (rowUpBtn) {
-        on(rowUpBtn, 'click', function (e) {
-            adjustRow(1);
-        });
-    }
-
-    var rowDownBtn = $('#rowDown')[0];
-    if (rowDownBtn) {
-        on(rowDownBtn, 'click', function (e) {
-            adjustRow(-1);
-        });
-    }
-
-    var colUpBtn = $('#colUp')[0];
-    if (colUpBtn) {
-        on(colUpBtn, 'click', function (e) {
-            adjustCol(1);
-        });
-    }
-
-    var colDownBtn = $('#colDown')[0];
-    if (colDownBtn) {
-        on(colDownBtn, 'click', function (e) {
-            adjustCol(-1);
-        });
-    }
 
 }
