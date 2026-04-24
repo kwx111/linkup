@@ -286,11 +286,12 @@ a {
 .grid-cell {
   margin: 0 auto;
   max-width: 400px;
+  width: 100%;
 }
 
 .grid-item {
   position: relative;
-  float: left;
+  flex: 1;
   height: 100%;
   border-radius: 5px;
 }
