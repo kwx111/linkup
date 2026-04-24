@@ -95,19 +95,28 @@ var Game = (function () {
     fillCell: function () {
       var row = config.row
       var col = config.col
-      var count = config.objectCount
-      var repeat = config.repeatCount
-      for (var i = 0; i < count; i++) {
-        for (var j = 0; j < repeat; j++) {
-          while (true) {
-            var x = random(1, col)
-            var y = random(1, row)
-            var item = data.cell[y][x]
-            if (item.val === null) {
-              data.cell[y][x].val = i
-              break
-            }
-          }
+      var totalCells = row * col
+      var totalPairs = totalCells / 2
+      var objectCount = config.objectCount
+      
+      var pairs = []
+      for (var i = 0; i < totalPairs; i++) {
+        var val = i % objectCount
+        pairs.push(val)
+        pairs.push(val)
+      }
+      
+      for (var i = pairs.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1))
+        var temp = pairs[i]
+        pairs[i] = pairs[j]
+        pairs[j] = temp
+      }
+      
+      var pairIndex = 0
+      for (var y = 1; y <= row; y++) {
+        for (var x = 1; x <= col; x++) {
+          data.cell[y][x].val = pairs[pairIndex++]
         }
       }
     },
