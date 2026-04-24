@@ -61,15 +61,16 @@ function hideModal() {
 
 function adjustRow(delta) {
     var newRow = config.row + delta;
+    var newCol = config.col;
     
     if (config.isEasyMode()) {
-        if (newRow > config.easyThreshold) {
-            alert('简单模式下，行数不能超过 ' + config.easyThreshold);
+        if (newRow > config.easyThreshold || newCol > config.easyThreshold) {
+            alert('简单模式下，行数和列数都不能超过 ' + config.easyThreshold);
             return;
         }
     } else if (config.isHardMode()) {
-        if (newRow <= config.easyThreshold) {
-            alert('困难模式下，行数必须大于 ' + config.easyThreshold);
+        if (newRow <= config.easyThreshold && newCol <= config.easyThreshold) {
+            alert('困难模式下，行数和列数不能同时小于等于 ' + config.easyThreshold);
             return;
         }
     }
@@ -84,16 +85,17 @@ function adjustRow(delta) {
 }
 
 function adjustCol(delta) {
+    var newRow = config.row;
     var newCol = config.col + delta;
     
     if (config.isEasyMode()) {
-        if (newCol > config.easyThreshold) {
-            alert('简单模式下，列数不能超过 ' + config.easyThreshold);
+        if (newRow > config.easyThreshold || newCol > config.easyThreshold) {
+            alert('简单模式下，行数和列数都不能超过 ' + config.easyThreshold);
             return;
         }
     } else if (config.isHardMode()) {
-        if (newCol <= config.easyThreshold) {
-            alert('困难模式下，列数必须大于 ' + config.easyThreshold);
+        if (newRow <= config.easyThreshold && newCol <= config.easyThreshold) {
+            alert('困难模式下，行数和列数不能同时小于等于 ' + config.easyThreshold);
             return;
         }
     }
