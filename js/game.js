@@ -1,14 +1,15 @@
 var Game = (function () {
-  var ROW = config.row + 2
-  var COL = config.col + 2
-  var itemCount = config.row * config.col
+  var ROW = null
+  var COL = null
+  var itemCount = null
+  var animationFrameId = null
 
   var data = {
     time: config.time,
     cell: []
   }
 
-  var timeCooldown = 60
+  var lastTime = null
 
   var hlepData = []
 
@@ -16,6 +17,13 @@ var Game = (function () {
 
   Game.prototype = {
     setup: function () {
+      ROW = config.row + 2
+      COL = config.col + 2
+      itemCount = config.row * config.col
+      
+      data.time = config.time
+      data.cell = []
+      
       this.view = new View()
       this.init()
     },
@@ -26,6 +34,7 @@ var Game = (function () {
     },
 
     start: function () {
+      lastTime = Date.now()
       this.initCell()
       this.fillCell()
       this.checkDeadlock()
@@ -33,7 +42,7 @@ var Game = (function () {
     },
 
     restart: function () {
-      location.reload()
+      restartGame()
     },
 
     help: function () {
@@ -43,18 +52,30 @@ var Game = (function () {
     update: function () {
       this.updateTime()
 
-      window.requestAnimationFrame(this.update.bind(this))
+      animationFrameId = window.requestAnimationFrame(this.update.bind(this))
+    },
+
+    destroy: function () {
+      if (animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId)
+        animationFrameId = null
+      }
     },
 
     updateTime: function () {
-      timeCooldown--
-      if (!timeCooldown) {
-        timeCooldown = 60
-        data.time--
+      var currentTime = Date.now()
+      var elapsed = currentTime - lastTime
+      
+      if (elapsed >= 1000) {
+        data.time -= Math.floor(elapsed / 1000)
+        lastTime = currentTime - (elapsed % 1000)
+        
+        if (data.time < 0) data.time = 0
         this.view.updateTime(data.time)
-      }
-      if (data.time === 0) {
-        this.over()
+        
+        if (data.time === 0) {
+          this.over()
+        }
       }
     },
 
@@ -74,19 +95,28 @@ var Game = (function () {
     fillCell: function () {
       var row = config.row
       var col = config.col
-      var count = config.objectCount
-      var repeat = config.repeatCount
-      for (var i = 0; i < count; i++) {
-        for (var j = 0; j < repeat; j++) {
-          while (true) {
-            var x = random(1, col)
-            var y = random(1, row)
-            var item = data.cell[y][x]
-            if (item.val === null) {
-              data.cell[y][x].val = i
-              break
-            }
-          }
+      var totalCells = row * col
+      var totalPairs = totalCells / 2
+      var objectCount = config.objectCount
+      
+      var pairs = []
+      for (var i = 0; i < totalPairs; i++) {
+        var val = i % objectCount
+        pairs.push(val)
+        pairs.push(val)
+      }
+      
+      for (var i = pairs.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1))
+        var temp = pairs[i]
+        pairs[i] = pairs[j]
+        pairs[j] = temp
+      }
+      
+      var pairIndex = 0
+      for (var y = 1; y <= row; y++) {
+        for (var x = 1; x <= col; x++) {
+          data.cell[y][x].val = pairs[pairIndex++]
         }
       }
     },
@@ -298,8 +328,11 @@ var Game = (function () {
       $('.sentence')[0].classList.add('show')
       setTimeout(function () {
         var str = '已完成，确定再来一局吗？'
-        alert(str)
-        location.reload()
+        if (confirm(str)) {
+          restartGame()
+        } else {
+          showMainPage()
+        }
       }, 50)
     },
 
@@ -308,8 +341,11 @@ var Game = (function () {
       setTimeout(() => {
         data.time = config.time
         var str = '失败！确定再来一局吗？'
-        alert(str)
-        location.reload()
+        if (confirm(str)) {
+          restartGame()
+        } else {
+          showMainPage()
+        }
       }, 50)
     },
 

@@ -1,4 +1,82 @@
 function event(game){
+    var startGameBtn = $('#startGame')[0];
+    if (startGameBtn) {
+        on(startGameBtn, 'click', function (e) {
+            showGamePage();
+            startGame();
+        });
+    }
+
+    var difficultySelectBtn = $('#difficultySelect')[0];
+    if (difficultySelectBtn) {
+        on(difficultySelectBtn, 'click', function (e) {
+            showModal();
+        });
+    }
+
+    var closeModalBtn = $('#closeModal')[0];
+    if (closeModalBtn) {
+        on(closeModalBtn, 'click', function (e) {
+            hideModal();
+        });
+    }
+
+    var easyModeBtn = $('#easyMode')[0];
+    if (easyModeBtn) {
+        on(easyModeBtn, 'click', function (e) {
+            config.setDifficulty('easy');
+            config.setRow(4);
+            config.setCol(4);
+            updateSizeDisplay();
+            hideModal();
+            showGamePage();
+            startGame();
+        });
+    }
+
+    var hardModeBtn = $('#hardMode')[0];
+    if (hardModeBtn) {
+        on(hardModeBtn, 'click', function (e) {
+            config.setDifficulty('hard');
+            config.setRow(8);
+            config.setCol(8);
+            updateSizeDisplay();
+            hideModal();
+            showGamePage();
+            startGame();
+        });
+    }
+
+    var rowUpBtn = $('#rowUp')[0];
+    if (rowUpBtn) {
+        on(rowUpBtn, 'click', function (e) {
+            adjustRow(1);
+        });
+    }
+
+    var rowDownBtn = $('#rowDown')[0];
+    if (rowDownBtn) {
+        on(rowDownBtn, 'click', function (e) {
+            adjustRow(-1);
+        });
+    }
+
+    var colUpBtn = $('#colUp')[0];
+    if (colUpBtn) {
+        on(colUpBtn, 'click', function (e) {
+            adjustCol(1);
+        });
+    }
+
+    var colDownBtn = $('#colDown')[0];
+    if (colDownBtn) {
+        on(colDownBtn, 'click', function (e) {
+            adjustCol(-1);
+        });
+    }
+
+    if (!game) return;
+
     var gridContainer = $('.grid-container')[0];
     var before;
     on(gridContainer,'click',function(e){
