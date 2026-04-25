@@ -6,6 +6,14 @@ var config = (function () {
 
   var time = 120
 
+  var minRow = 3
+  var maxRow = 12
+  var minCol = 3
+  var maxCol = 12
+
+  var difficulty = null
+  var easyThreshold = 4
+
   var imgUrl = './img/'
   var imgExtension = '.png'
   var imgByName = function (name) {
@@ -83,6 +91,33 @@ var config = (function () {
     imgByName: imgByName,
     itemDirectionHTML: itemDirectionHTML,
     time: time,
-    sentence: sentence
+    sentence: sentence,
+    minRow: minRow,
+    maxRow: maxRow,
+    minCol: minCol,
+    maxCol: maxCol,
+    difficulty: difficulty,
+    easyThreshold: easyThreshold,
+    setRow: function (r) {
+      if (r >= minRow && r <= maxRow) {
+        row = r
+        repeatCount = (row * col) / objectCount
+      }
+    },
+    setCol: function (c) {
+      if (c >= minCol && c <= maxCol) {
+        col = c
+        repeatCount = (row * col) / objectCount
+      }
+    },
+    setDifficulty: function (diff) {
+      difficulty = diff
+    },
+    isEasyMode: function () {
+      return difficulty === 'easy'
+    },
+    isHardMode: function () {
+      return difficulty === 'hard'
+    }
   }
 })()
