@@ -12,14 +12,60 @@
   </head>
 
   <body>
-    <div class="container">
+    <div class="main-page" id="mainPage">
+      <div class="main-title">连连看</div>
+      <button id="startGame" class="main-btn">开始游戏</button>
+      <button id="difficultySelect" class="main-btn">难度选择</button>
+      <button id="newMode" class="main-btn">新模式</button>
+    </div>
+
+    <div class="mode-page hidden" id="modePage">
+      <div class="main-title">记忆翻牌连连看</div>
+      <button id="easyMemoryGame" class="main-btn">简单</button>
+      <button id="hardMemoryGame" class="main-btn">困难</button>
+      <button id="backToMain" class="main-btn">返回主页</button>
+    </div>
+
+    <div class="memory-game-page hidden" id="memoryGamePage">
       <div class="heading">
         <p class="time"></p>
+        <div class="grid-size">
+          <span class="size-display" id="memorySizeDisplay">4X4</span>
+        </div>
+        <button id="memoryHelp" class="btn">help</button>
+        <button id="memoryRestart" class="btn">restart</button>
+        <button id="backToMainFromMemory" class="btn">返回主页</button>
+      </div>
+      <div class="memory-grid-container"></div>
+    </div>
+
+    <div class="container hidden" id="gamePage">
+      <div class="heading">
+        <p class="time"></p>
+        <div class="grid-size">
+          <span class="size-display" id="sizeDisplay">8X7</span>
+          <div class="size-controls">
+            <button id="rowUp" class="size-btn">行数+</button>
+            <button id="rowDown" class="size-btn">行数-</button>
+            <button id="colUp" class="size-btn">列数+</button>
+            <button id="colDown" class="size-btn">列数-</button>
+          </div>
+        </div>
         <button id="help" class="btn">help</button>
         <button id="restart" class="btn">restart</button>
       </div>
       <div class="grid-container"></div>
     </div>
+
+    <div class="modal hidden" id="difficultyModal">
+      <div class="modal-content">
+        <div class="modal-title">选择难度</div>
+        <button id="easyMode" class="modal-btn">简单模式</button>
+        <button id="hardMode" class="modal-btn">困难模式</button>
+        <button id="closeModal" class="modal-close">关闭</button>
+      </div>
+    </div>
+
     <script src="js/config.js"></script>
     <script src="js/util.js"></script>
     <script src="js/view.js"></script>
